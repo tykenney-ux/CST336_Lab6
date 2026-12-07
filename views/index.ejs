@@ -1,0 +1,50 @@
+<%- include('partials/head.ejs') %>
+
+    <body>
+
+
+        <h1 class="text-center"> Quote Finder </h1>
+        <main class="min-vh-100 justify-content-center d-flex flex-column align-items-center gap-4">
+            <form action="/searchByKeyword">
+                Keyword:
+                <input type="text" name="keyword">
+                <button class="btn btn-primary rounded-pill px-3">Search by Keyword</button>
+            </form><br><br>
+
+            <form action="/searchByAuthor">
+                <select name="authorId">
+                    <option value="">Select an Author</option>
+                    <% for (author of authors) { %>
+                        <option value="<%= author.authorId%>">
+                            <%= author.firstName %>
+                                <%= author.lastName %>
+                        </option>
+                        <% } %>
+                </select>
+                <button class="btn btn-secondary rounded-pill px-3">Search by Author</button>
+            </form><br><br>
+
+            <form action="/searchByCategory">
+                <select name="categoryId">
+                    <option value="">Select a Category</option>
+                    <% for (category of categories) { %>
+                        <option value="<%= category.category %>">
+                            <%= category.category %>
+                        </option>
+                        <% } %>
+                </select>
+                <button class="btn btn-success rounded-pill px-3">Search by Category</button>
+            </form><br><br>
+
+            <form action="/searchByLikes">
+                Like Range:
+                <input type="text" name="like_min" placeholder="Min"> -
+                <input type="text" name="like_max" placeholder="Max">
+                <button class="btn btn-info rounded-pill px-3">Search by likes</button>
+            </form><br><br>
+        </main>
+        <%- include('partials/footer.ejs') %>
+
+    </body>
+
+    </html>

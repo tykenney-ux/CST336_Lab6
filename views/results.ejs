@@ -1,0 +1,51 @@
+<%- include('partials/head.ejs') %>
+
+    <body>
+
+        <h1 class="text-center"> Quotes Found </h1>
+        <main class="justify-content-center d-flex flex-column align-items-center gap-4">
+            <% for (i of quotes) { %>
+                <div class="quote justify-content-center d-flex flex-column align-items-center gap-2">
+                    <p>
+                        "<%= i.quote %>"
+                    </p>
+                    <p><em> - <a href="#" id="<%= i.authorId %>">
+                                <%= i.firstName %>
+                                    <%= i.lastName %>
+                            </a></em></p>
+                </div>
+        </main>
+        <% } %>
+            <!-- Modal -->
+            <div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="authorModalLabel">
+                                Author Information
+                            </h1>
+
+                            <button class="btn btn-close" type="button" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div id="authorInfo"></div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <%- include('partials/footer.ejs') %>
+
+    </body>
+
+    </html>
