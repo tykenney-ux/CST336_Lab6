@@ -1,0 +1,56 @@
+<%- include('partials/head.ejs') %>
+
+    <body class="d-flex flex-column min-vh-100">
+
+        <%- include('partials/nav.ejs') %>
+            <h1> Update/Delete Quotes </h1>
+            <% if (typeof message !="undefined" ){ %>
+                <!-- <h3 background-color="green" color="white">
+                    <%=message%>
+                </h3> -->
+                <div class="container row row-cols-3">
+                    <div class="col-1 alert alert-primary align-items-center alert-dismissible fade show" role="alert">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="alert-icon bi flex-shrink-0 me-2"
+                            viewBox="0 0 16 16" role="img" aria-label="Warning:">
+                            <path
+                                d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                        </svg>
+                        <div class="col-2">
+                            <%=message%>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+                <% } %>
+                    <div class="container mb-3">
+                        <% for (i=0; i < quotes.length; i++) { %>
+                            <div class="shadow-lg card g-2 mb-3">
+
+                                <div class="card-body text-center">
+                                    <figure>
+                                        <blockquote class="blockquote">
+                                            "<%=quotes[i].quote%>"
+                                        </blockquote>
+                                        <figcaption class="blockquote-footer">
+                                            <%=authors.find(a=> a.authorId === quotes[i].authorId).firstName %>
+                                                <%=authors.find(a=> a.authorId === quotes[i].authorId).lastName %>
+                                        </figcaption>
+                                    </figure>
+                                    <div class="card-footer d-flex justify-content-md-center gap-2">
+                                        <a class="btn btn-primary"
+                                            href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
+
+
+                                        <a class="btn btn-danger"
+                                            href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <% } %>
+                    </div>
+
+                    <%- include('partials/footer.ejs') %>
+
+    </body>
+
+    </html>
