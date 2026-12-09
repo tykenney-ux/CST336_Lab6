@@ -1,0 +1,40 @@
+<%- include('partials/head.ejs') %>
+
+    <body class="d-flex flex-column min-vh-100">
+        <%- include('partials/nav.ejs') %>
+            <h1>Adding a new Author</h1>
+
+
+            <form method="POST" action="/author/new">
+                First Name:
+                <input type="text" name="fName"><br>
+                Last Name:
+                <input type="text" name="lName"><br>
+                Date of Birth:
+                <input type="date" name="birthDate"><br>
+                Date of Death:
+                <input type="date" name="deathDate"><br>
+                Sex:
+                <input type="radio" name="sex" value="M"> Male
+                <input type="radio" name="sex" value="F"> Female
+                <br>
+                Profession:
+                <input type="text" name="profession"><br>
+                Country:
+                <input type="text" name="country"><br>
+                Portrait URL:
+                <input type="text" name="portraitURL"><br>
+                Biography:
+                <textarea name="biography" rows="5" cols="40"></textarea>
+                <br>
+                <button>Add Author</button>
+            </form>
+            <% if (typeof message !="undefined" ){ %>
+                <h3>
+                    <%=message%>
+                </h3>
+                <% } %>
+                    <%- include('partials/footer.ejs') %>
+    </body>
+
+    </html>

@@ -1,0 +1,45 @@
+<%- include('partials/head.ejs') %>
+
+    <body class="d-flex flex-column min-vh-100">
+        <%- include('partials/nav.ejs') %>
+            <h1>Updating Quote Data</h1>
+
+
+            <form method="POST" action="/quote/edit">
+                <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
+                Quote:
+                <textarea name="quote" rows="5" cols="40"><%= quoteInfo[0].quote %></textarea><br>
+                Author:
+                <select name="authorId">
+                    <% authors.forEach(author=> { %>
+                        <option value="<%= author.authorId %>" <%=quoteInfo[0].authorId==author.authorId ? 'selected'
+                            : '' %>>
+                            <%= author.firstName %>
+                                <%= author.lastName %>
+                        </option>
+                        <% }); %>
+                </select><br>
+                Category:
+                <select name="category">
+                    <option value="">Select a category</option>
+                    <% categories.forEach(function(category) { %>
+                        <option value="<%= category.category %>" <%=quoteInfo[0].category==category.category
+                            ? 'selected' : '' %>>
+                            <%= category.category %>
+                        </option>
+                        <% }); %>
+                </select><br>
+                likes:
+                <input type="number" name="likes" value="<%= quoteInfo[0].likes %>"><br>
+
+                <button>Update Quote</button>
+            </form>
+            <!-- <% if (typeof message !="undefined" ){ %>
+            <h3>
+                <%=message%>
+            </h3>
+            <% } %> -->
+            <%- include('partials/footer.ejs') %>
+    </body>
+
+    </html>

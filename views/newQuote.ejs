@@ -1,0 +1,44 @@
+<%- include('partials/head.ejs') %>
+
+    <body class="d-flex flex-column min-vh-100">
+        <%- include('partials/nav.ejs') %>
+            <h1>Adding a new Quote</h1>
+
+
+            <form method="POST" action="/quote/new">
+                Quote:
+                <textarea name="quote" rows="5" cols="40"></textarea><br>
+                Author:
+                <select name="authorId">
+                    <option value="">Select an author</option>
+                    <% authors.forEach(function(author) { %>
+                        <option value="<%= author.authorId %>">
+                            <%= author.firstName %>
+                                <%= author.lastName %>
+                        </option>
+                        <% }); %>
+                </select><br>
+
+                Category:
+                <select name="category">
+                    <option value="">Select a category</option>
+                    <% categories.forEach(function(category) { %>
+                        <option value="<%= category.category %>">
+                            <%= category.category %>
+                        </option>
+                        <% }); %>
+                </select><br>
+
+                Likes:
+                <input type="number" name="likes" value="0"><br>
+                <button>Add Quote</button>
+            </form>
+            <% if (typeof message !="undefined" ){ %>
+                <h3>
+                    <%=message%>
+                </h3>
+                <% } %>
+                    <%- include('partials/footer.ejs') %>
+    </body>
+
+    </html>
